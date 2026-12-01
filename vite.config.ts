@@ -57,7 +57,9 @@ export default defineConfig(({ mode }) => ({
         'react-redux',
         'redux',
         'redux-thunk',
-        'react-overridable'
+        'react-overridable',
+        // Bundling it would also bundle its i18next, react-i18next and @visx deps
+        'react-searchkit'
       ],
       output: {
         globals: {

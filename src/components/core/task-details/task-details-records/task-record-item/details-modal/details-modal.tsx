@@ -1,7 +1,14 @@
 import { StatusIcon } from '@/components/ui';
 import type { InvenioImporterRecord } from '@/types';
 import React, { useEffect, useState } from 'react';
-import { Button, Icon, Modal, Tab, type TabProps } from 'semantic-ui-react';
+import {
+  Button,
+  Icon,
+  Modal,
+  Tab,
+  TabPane,
+  type TabProps
+} from 'semantic-ui-react';
 import { styles } from './details-modal.styles';
 import { BasicInfoTab, ErrorsTab, FilesTab, SourceDataTab } from './tabs';
 
@@ -50,17 +57,17 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
     {
       menuItem: { key: 'basic', icon: 'info circle', content: 'Basic Info' },
       render: () => (
-        <Tab.Pane>
+        <TabPane>
           <BasicInfoTab record={record} />
-        </Tab.Pane>
+        </TabPane>
       )
     },
     {
       menuItem: { key: 'source', icon: 'database', content: 'Source Data' },
       render: () => (
-        <Tab.Pane>
+        <TabPane>
           <SourceDataTab record={record} />
-        </Tab.Pane>
+        </TabPane>
       )
     },
     ...(record.errors && record.errors.length > 0
@@ -72,9 +79,9 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
               content: `Errors (${record.errors.length})`
             },
             render: () => (
-              <Tab.Pane>
+              <TabPane>
                 <ErrorsTab record={record} />
-              </Tab.Pane>
+              </TabPane>
             )
           }
         ]
@@ -82,9 +89,9 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
     {
       menuItem: { key: 'files', icon: 'file', content: 'Files' },
       render: () => (
-        <Tab.Pane>
+        <TabPane>
           <FilesTab record={record} />
-        </Tab.Pane>
+        </TabPane>
       )
     }
   ];

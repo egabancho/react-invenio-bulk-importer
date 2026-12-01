@@ -11,11 +11,9 @@ const TaskDetailsContext = createContext<TaskDetailsContextProps | undefined>(
   undefined
 );
 
-export const TaskDetailsProvider: React.FC<TaskDetailsContextProps> = ({
-  taskId,
-  recordsRefreshSignal,
-  children
-}) => {
+export const TaskDetailsProvider: React.FC<
+  React.PropsWithChildren<TaskDetailsContextProps>
+> = ({ taskId, recordsRefreshSignal, children }) => {
   return (
     <TaskDetailsContext.Provider value={{ taskId, recordsRefreshSignal }}>
       <div className={styles.container}>{children}</div>
